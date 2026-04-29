@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "format": "httpie",
+    "version": "1.0.0",
+    "contentType": "collection",
+    "schema": "https://schema.httpie.io/1.0.0.json",
+    "docs": "https://httpie.io/r/help/export-from-httpie",
+    "source": "HTTPie Desktop 2025.2.0"
+  },
+  "entry": {
+    "name": "PrintMonitor",
+    "icon": {
+      "name": "rocket",
+      "color": "aqua"
+    },
+    "auth": {
+      "type": "bearer",
+      "credentials": {
+        "username": "",
+        "password": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInJvbGUiOiJTVVBFUlVTRVIiLCJpYXQiOjE3Nzc0NDQwOTksImV4cCI6MTc3NzUzMDQ5OX0.-DYQIvHWx0aS1CYDzX-2DC2qKHQ9-a0ezzRSp4qClBo"
+      },
+      "target": "headers"
+    },
+    "requests": [
+      {
+        "name": "Login",
+        "url": "http://localhost:8080/api/v1/auth/login",
+        "method": "POST",
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "Get All Printers",
+        "url": "http://localhost:8080/api/v1/printers",
+        "method": "GET"
+      },
+      {
+        "name": "Register Printer",
+        "url": "http://localhost:8080/api/v1/printers",
+        "method": "POST",
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"name\": \"Lexmark Enterprise Floor 4\",\n  \"ipAddress\": \"127.0.0.1\",\n  \"brand\": \"GENERIC\",\n  \"snmpPort\": 161,\n  \"readOnlyCommunity\": \"enterprise_office\",\n  \"readWriteCommunity\": \"public\"\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "Get Printer by ID",
+        "url": "http://localhost:8080/api/v1/printers/{id}",
+        "method": "GET",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        ]
+      },
+      {
+        "name": "Get Printer by Serial",
+        "url": "http://localhost:8080/api/v1/printers/serial/{serial}",
+        "method": "GET",
+        "pathParams": [
+          {
+            "name": "serial",
+            "value": "PRN-123456"
+          }
+        ]
+      },
+      {
+        "name": "Refresh Metrics",
+        "url": "http://localhost:8080/api/v1/printers/{id}/refresh",
+        "method": "POST",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        ]
+      },
+      {
+        "name": "Get All Users",
+        "url": "http://localhost:8080/api/v1/users",
+        "method": "GET"
+      },
+      {
+        "name": "Register User",
+        "url": "http://localhost:8080/api/v1/users",
+        "method": "POST",
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"username\": \"new_admin\",\n  \"password\": \"secure_password_123\",\n  \"role\": \"ADMIN\"\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "Change Password",
+        "url": "http://localhost:8080/api/v1/users/{id}/password",
+        "method": "PATCH",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        ],
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"newPassword\": \"updated_secure_pass_2026\"\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "Delete User",
+        "url": "http://localhost:8080/api/v1/users/{id}",
+        "method": "DELETE",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        ]
+      }
+    ]
+  }
+}
