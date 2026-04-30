@@ -5,7 +5,7 @@ public enum PrinterStatus {
     OFFLINE("Offline"),
     WARNING("Warning"),
     ERROR("Error"),
-    UNKNOW("Unknow");
+    UNKNOWN("Unknown");
 
     private final String value;
 

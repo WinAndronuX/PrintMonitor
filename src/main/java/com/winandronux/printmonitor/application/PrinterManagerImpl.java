@@ -71,16 +71,34 @@ public class PrinterManagerImpl implements PrinterManager {
 
         var driver = snmpDriverFactory.getDriver(printer);
 
-        PrinterStatus status = null;
-        List<Consumable> consumables = null;
-        List<PrinterAlert> alerts = null;
+        PrinterStatus status = PrinterStatus.OFFLINE;
+        List<Consumable> consumables = List.of();
+        List<PrinterAlert> alerts = List.of();
 
         try {
-            status = driver.getStatus().get();
+            status = driver.getStatus().orElse(PrinterStatus.OFFLINE);
             consumables = driver.getConsumables();
             alerts = driver.getAlerts();
-        } catch (RuntimeException e) {
-            status = PrinterStatus.OFFLINE;
+
+            // Actualizar info básica si falta
+            if (printer.model() == null || printer.serialNumber() == null) {
+                String model = printer.model() != null ? printer.model() : driver.getModel().orElse("Unknown Model");
+                String serial = printer.serialNumber() != null ? printer.serialNumber() : driver.getSerialNumber().orElse("Unknown Serial");
+                
+                printer = new Printer(
+                    printer.id(),
+                    printer.name(),
+                    printer.ipAddress(),
+                    printer.brand(),
+                    model,
+                    serial,
+                    printer.snmp()
+                );
+                repo.save(printer);
+            }
+        } catch (Throwable e) {
+            System.err.println("CRITICAL ERROR during refreshMetrics:");
+            e.printStackTrace();
         }
 
         var now = LocalDateTime.now();

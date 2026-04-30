@@ -23,6 +23,7 @@ public class SnmpDriverFactory implements DriverFactory {
                 break;
             case PrinterBrand.BROTHER:
                 driver = new Brother(printer);
+                break;
             default:
                 driver = new BaseDriver(printer);
                 break;

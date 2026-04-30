@@ -6,7 +6,7 @@ services:
       - ./data:/usr/local/snmpsim/data
     ports:
       - "161:161/udp"
-    command: --data-dir=/usr/local/snmpsim/data --agent-udpv4-endpoint=0.0.0.0:161 --process-user=root --process-group=root
+    command: snmpsimd.py --data-dir=/usr/local/snmpsim/data --agent-udpv4-endpoint=0.0.0.0:161 --process-user=root --process-group=root
     environment:
       - SNMP_COMMUNITY=public
     restart: always

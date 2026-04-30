@@ -26,6 +26,12 @@
         "name": "Login",
         "url": "http://localhost:8080/api/v1/auth/login",
         "method": "POST",
+        "auth": {
+          "type": "none"
+        },
+        "headers": [],
+        "queryParams": [],
+        "pathParams": [],
         "body": {
           "type": "text",
           "text": {
@@ -37,16 +43,67 @@
       {
         "name": "Get All Printers",
         "url": "http://localhost:8080/api/v1/printers",
-        "method": "GET"
+        "method": "GET",
+        "auth": {
+          "type": "inherited"
+        },
+        "headers": [],
+        "queryParams": [],
+        "pathParams": [],
+        "body": {
+          "type": "none"
+        }
       },
       {
-        "name": "Register Printer",
+        "name": "Register HP Printer",
         "url": "http://localhost:8080/api/v1/printers",
         "method": "POST",
+        "auth": {
+          "type": "inherited"
+        },
+        "headers": [],
+        "queryParams": [],
+        "pathParams": [],
         "body": {
           "type": "text",
           "text": {
-            "value": "{\n  \"name\": \"Lexmark Enterprise Floor 4\",\n  \"ipAddress\": \"127.0.0.1\",\n  \"brand\": \"GENERIC\",\n  \"snmpPort\": 161,\n  \"readOnlyCommunity\": \"enterprise_office\",\n  \"readWriteCommunity\": \"public\"\n}",
+            "value": "{\n  \"name\": \"HP LaserJet Enterprise\",\n  \"ipAddress\": \"127.0.0.1\",\n  \"brand\": \"HP\",\n  \"snmpPort\": 161,\n  \"readOnlyCommunity\": \"enterprise_office\",\n  \"readWriteCommunity\": \"public\"\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "Register Brother Printer",
+        "url": "http://localhost:8080/api/v1/printers",
+        "method": "POST",
+        "auth": {
+          "type": "inherited"
+        },
+        "headers": [],
+        "queryParams": [],
+        "pathParams": [],
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"name\": \"Brother HL-L2350DW\",\n  \"ipAddress\": \"127.0.0.1\",\n  \"brand\": \"BROTHER\",\n  \"snmpPort\": 161,\n  \"readOnlyCommunity\": \"printer_dynamic\",\n  \"readWriteCommunity\": \"public\"\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "Register Epson Printer",
+        "url": "http://localhost:8080/api/v1/printers",
+        "method": "POST",
+        "auth": {
+          "type": "inherited"
+        },
+        "headers": [],
+        "queryParams": [],
+        "pathParams": [],
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"name\": \"Epson EcoTank Test\",\n  \"ipAddress\": \"127.0.0.1\",\n  \"brand\": \"EPSON\",\n  \"snmpPort\": 161,\n  \"readOnlyCommunity\": \"empty_ink\",\n  \"readWriteCommunity\": \"public\"\n}",
             "format": "application/json"
           }
         }
@@ -55,44 +112,86 @@
         "name": "Get Printer by ID",
         "url": "http://localhost:8080/api/v1/printers/{id}",
         "method": "GET",
+        "auth": {
+          "type": "inherited"
+        },
+        "headers": [],
+        "queryParams": [],
         "pathParams": [
           {
             "name": "id",
-            "value": "550e8400-e29b-41d4-a716-446655440000"
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "enabled": true
           }
-        ]
+        ],
+        "body": {
+          "type": "none"
+        }
       },
       {
         "name": "Get Printer by Serial",
         "url": "http://localhost:8080/api/v1/printers/serial/{serial}",
         "method": "GET",
+        "auth": {
+          "type": "inherited"
+        },
+        "headers": [],
+        "queryParams": [],
         "pathParams": [
           {
             "name": "serial",
-            "value": "PRN-123456"
+            "value": "PRN-123456",
+            "enabled": true
           }
-        ]
+        ],
+        "body": {
+          "type": "none"
+        }
       },
       {
         "name": "Refresh Metrics",
         "url": "http://localhost:8080/api/v1/printers/{id}/refresh",
         "method": "POST",
+        "auth": {
+          "type": "inherited"
+        },
+        "headers": [],
+        "queryParams": [],
         "pathParams": [
           {
             "name": "id",
-            "value": "550e8400-e29b-41d4-a716-446655440000"
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "enabled": true
           }
-        ]
+        ],
+        "body": {
+          "type": "none"
+        }
       },
       {
         "name": "Get All Users",
         "url": "http://localhost:8080/api/v1/users",
-        "method": "GET"
+        "method": "GET",
+        "auth": {
+          "type": "inherited"
+        },
+        "headers": [],
+        "queryParams": [],
+        "pathParams": [],
+        "body": {
+          "type": "none"
+        }
       },
       {
         "name": "Register User",
         "url": "http://localhost:8080/api/v1/users",
         "method": "POST",
+        "auth": {
+          "type": "inherited"
+        },
+        "headers": [],
+        "queryParams": [],
+        "pathParams": [],
         "body": {
           "type": "text",
           "text": {
@@ -105,10 +204,16 @@
         "name": "Change Password",
         "url": "http://localhost:8080/api/v1/users/{id}/password",
         "method": "PATCH",
+        "auth": {
+          "type": "inherited"
+        },
+        "headers": [],
+        "queryParams": [],
         "pathParams": [
           {
             "name": "id",
-            "value": "550e8400-e29b-41d4-a716-446655440000"
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "enabled": true
           }
         ],
         "body": {
@@ -123,12 +228,21 @@
         "name": "Delete User",
         "url": "http://localhost:8080/api/v1/users/{id}",
         "method": "DELETE",
+        "auth": {
+          "type": "inherited"
+        },
+        "headers": [],
+        "queryParams": [],
         "pathParams": [
           {
             "name": "id",
-            "value": "550e8400-e29b-41d4-a716-446655440000"
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "enabled": true
           }
-        ]
+        ],
+        "body": {
+          "type": "none"
+        }
       }
     ]
   }
